@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Portfolio - Kartik Khade</title>
+
+      <!-- toggle functionality -->
+      <script>
+            document.documentElement.classList.toggle(
+                  "dark",
+                  localStorage.theme === "dark" ||
+                  (!("theme" in localStorage) &&
+                        window.matchMedia("(prefers-color-scheme: dark)").matches),
+            );
+      </script>
+      <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+      <script src="./script.js" defer></script>
+      <style type="text/tailwindcss">
+            /* Enable selector-based dark mode */
+      @custom-variant dark (&:where(.dark, .dark *));
+
+      @theme {
+        /* fonts */
+        --font-outfit: "Outfit", sans-serif;
+        --font-ovo: "Ovo", serif;
+
+        /* Custom animation */
+        --animate-spin-slow: spin 15s linear infinite;
+
+        /* Custom colors */
+        --color-lightHover: #fcf4ff;
+        --color-darkHover: #2a004a;
+        --color-darkTheme: #11001f;
+
+        /* Shadows */
+        --shadow-black: 4px 4px 0 #000;
+        --shadow-white: 4px 4px 0 #fff;
+      }
+
+      @utility grid-cols-auto {
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      }
+    </style>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Ovo&display=swap"
+            rel="stylesheet" />
+</head>
+
+<body class="overflow-x-hidden font-outfit leading-8 dark:bg-darkTheme dark:text-white">
+      <div class="fixed top-0 right-0 w-11/12 -z-10 translate-y-[-80%] dark:hidden">
+            <img src="./images/Ethereal Pastel Gradient Background.png" alt="" class="w-full dark:invert" />
+      </div>
+
+      <nav class="w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50">
+            <img src="./images/download_logo.png" alt="Logo" class="w-28 cursor-pointer mr-14 dark:invert" />
+            <ul
+                  class="hidden lg:flex items-center gap-6 lg:gap-8 rounded-full px-8 py-3 bg-white/50 shadow-sm dark:border dark:border-white/50 dark:bg-transparent font-ovo">
+                  <li><a href="#top">Home</a></li>
+                  <li><a href="#about">About me</a></li>
+                  <!-- changed section -->
+                  <li><a href="#certifications">Certifications</a></li>
+                  <li><a href="#work">My Work</a></li>
+                  <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                  <!-- we have to change the moon icon -->
+                  <button onclick="toggleTheme()">
+                        <img class="w-7 dark:invert dark:hidden" src="./images/moon-svgrepo-com.svg" alt="" />
+                        <img class="w-10 hidden dark:block dark:invert" src="./images/sunlight-svgrepo-com.svg"
+                              alt="" />
+                  </button>
+
+                  <a href="#contact"
+                        class="hidden lg:flex items-center gap-3 px-10 py-2.5 border border-gray-500 rounded-full ml-4 dark:border-white/50 dark:bg-darkHover">Contact
+                        <img class="w-5 dark:invert" src="./images/arrow-up-right-svgrepo-com.svg" alt="" /></a>
+                  <!-- md:hidden changed to lg:hidden -->
+                  <button class="block lg:hidden ml-3" onclick="openMenu()">
+                        <img class="w-7 dark:invert" src="./images/menu-alt-01-svgrepo-com.svg" alt="" />
+                  </button>
+            </div>
+
+            <!-- mobile menu why -right-64 ?-->
+            <ul id="sidemenu"
+                  class="flex lg:hidden flex-col gap-4 py-20 px-10 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500 font-ovo dark:bg-darkHover dark:text-white">
+                  <div class="absolute right-6 top-6" onclick="closeMenu()">
+                        <img class="w-10 cursor-pointer dark:invert" src="./images/cross-svgrepo-com.svg" alt="" />
+                  </div>
+
+                  <li><a href="#top" onclick="closeMenu()">Home</a></li>
+                  <li><a href="#about" onclick="closeMenu()">About me</a></li>
+                  <!-- changed -->
+                  <li>
+                        <a href="#certifications" onclick="closeMenu()">Certifications</a>
+                  </li>
+                  <li><a href="#work" onclick="closeMenu()">My Work</a></li>
+                  <li><a href="#contact" onclick="closeMenu()">Contact me</a></li>
+            </ul>
+      </nav>
+
+      <!-- header section -->
+      <div class="w-11/12 max-w-3xl text-center mx-auto h-screen flex flex-col items-center justify-center gap-4">
+            <!-- we have to change this -->
+            <img class="w-32 h-32 sm:w-36 sm:h-36 rounded-full object-cover object-top"
+                  src="./images/Kartik_profile_image.jpeg" alt="Kartik Khade" />
+            <!-- <img src="./images/" alt="" class="w-6" /> removed -->
+            <h3 class="flex items-end gap-2 text-xl md:text-2xl mb-3 font-ovo">
+                  Hi! I'm Kartik Khade 👋
+            </h3>
+            <h1 class="text-3xl sm:text-6xl lg:text-[66px] font-ovo">
+                  Full-stack web developer based in Indore India.
+            </h1>
+            <p class="max-w-2xl mx-auto font-ovo">
+                  B.Tech Computer Science (Data Science) student who loves building
+                  real-world web apps and turning ideas into services helping
+                  organizations and communities. I focus on clean UI and practical
+                  projects.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 mt-4">
+                  <a class="px-10 py-3 border rounded-full bg-gradient-to-r from-[#b820e6] to-[#da7d20] text-wrap flex items-center gap-2 text-white"
+                        href="#contact">contact me
+                        <img src="./images/arrow-right-white.svg" alt="" class="w-4" /></a>
+
+                  <a class="px-10 py-3 border rounded-full border-gray-500 text-wrap flex items-center gap-2 bg-white dark:text-black"
+                        href="./images/KARTIK_Resume.pdf" download="kartik's_resume.pdf">my resume<img
+                              src="./images/download-minimalistic-svgrepo-com.svg" alt="" class="w-4" /></a>
+            </div>
+      </div>
+
+      <!-- ----------- about me ----------- -->
+      <div id="about" class="w-full px-[12%] py-10 scroll-mt-20">
+            <h4 class="text-center mb-2 text-lg font-ovo">Introduction</h4>
+            <h2 class="text-center text-5xl font-ovo">About me</h2>
+
+            <div class="flex w-full flex-col lg:flex-row items-center gap-20 my-20">
+                  <div class="max-w-max mx-auto relative">
+                        <img src="./images/Kartik_profile_image.jpeg" alt=""
+                              class="w-64 sm:w-80 rounded-3xl max-w-none" />
+                        <div
+                              class="bg-white w-1/2 aspect-square absolute right-0 bottom-0 rounded-full translate-x-1/4 translate-y-1/3 shadow-[0_4px_55px_rgba(149,0,162,0.15)] flex items-center justify-center">
+                              <img src="./images/badge.svg" alt="" class="w-full animate-spin-slow" />
+                              <img src="./images/icons8-working-with-a-laptop-48.png" alt=""
+                                    class="w-1/4 absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                              <!-- fixed typo left-1/2 -translate-x-1/2 -translate-y-1/2 -->
+                        </div>
+                  </div>
+                  <div class="flex-1">
+                        <p class="mb-10 max-w-2xl font-ovo">
+                              I am an under-graduate student at IPS Academy indore.I am currently
+                              pursuing B.Tech. from branch of Computer science and data science. I
+                              have solid foundation in my academics and my current CGPA is above
+                              8.3. My academic knowledge of DBMS , Programming in python and
+                              Javascript are strong, I completed some courses externally during my
+                              college semesters such as core c++ with Udemy, software training
+                              from Nareshit Technologies Hyderabad.
+                        </p>
+                        <!-- we changed this -->
+                        <ul class="grid grid-cols-1 sm:grid-cols-auto gap-6 max-w-2xl">
+                              <!-- first -->
+                              <!-- hover:bg-[lightHover] fixed to hover:bg-lightHover  -->
+                              <li
+                                    class="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-lightHover hover:translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:bg-darkHover dark:hover:shadow-white">
+                                    <img src="./images/code-outline-gray.svg" alt="" class="w-7 mt-3 dark:invert" />
+                                    <h3 class="my-4 font-semibold text-gray-700 dark:text-white">
+                                          Languages
+                                    </h3>
+                                    <p class="text-gray-600 text-sm dark:text-white/80">
+                                          HTML, CSS, JavaScript ,React Js, Python , Django , C++.
+                                    </p>
+                              </li>
+                              <!-- second -->
+                              <li
+                                    class="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-lightHover hover:translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:bg-darkHover dark:hover:shadow-white">
+                                    <img src="./images/education-cap-student-graduation-university-svgrepo-com.svg"
+                                          alt="" class="w-7 mt-3 dark:invert" />
+                                    <h3 class="my-4 font-semibold text-gray-700 dark:text-white">
+                                          Education
+                                    </h3>
+                                    <p class="text-gray-600 text-sm dark:text-white/80">
+                                          B.Tech in Computer Science and Data Science. <br />CGPA: 8.35
+                                    </p>
+                              </li>
+                              <!-- third -->
+                              <li
+                                    class="border-[0.5px] border-gray-400 rounded-xl p-6 cursor-pointer hover:bg-lightHover hover:translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:bg-darkHover dark:hover:shadow-white">
+                                    <img src="./images/briefcase-outline-gray.svg" alt=""
+                                          class="w-7 mt-3 dark:invert" />
+                                    <h3 class="my-4 font-semibold text-gray-700 dark:text-white">
+                                          Projects
+                                    </h3>
+                                    <p class="text-gray-600 text-sm dark:text-white/80">
+                                          Built minor and major Project and some mini projects
+                                    </p>
+                              </li>
+                        </ul>
+                        <h4 class="my-6 text-gray-700 font-ovo dark:text-white/80">
+                              Tools i use
+                        </h4>
+                        <ul class="flex items-center gap-3 sm:gap-5">
+                              <!-- first -->
+                              <li
+                                    class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover">
+                                    <img src="./images/vscode-svgrepo-com.svg" alt="" class="w-5 sm:w-7" />
+                              </li>
+                              <!-- second -->
+                              <li
+                                    class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover">
+                                    <img src="./images/figma-svgrepo-com.svg" alt="" class="w-5 sm:w-7" />
+                              </li>
+                              <!-- third -->
+                              <li
+                                    class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover">
+                                    <img src="./images/mongodb-svgrepo-com.svg" alt="" class="w-5 sm:w-7" />
+                              </li>
+                              <!-- fourth -->
+                              <li
+                                    class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover">
+                                    <img src="./images/icons8-mysql-logo-48.png" alt="" class="w-5 sm:w-7" />
+                              </li>
+                              <!-- fifth -->
+                              <li
+                                    class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover">
+                                    <img src="./images/postman-icon-svgrepo-com.svg" alt="" class="w-5 sm:w-7" />
+                              </li>
+                              <!-- sixth -->
+                              <li
+                                    class="flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover">
+                                    <img src="./images/git-svgrepo-com.svg" alt="" class="w-5 sm:w-7" />
+                              </li>
+                        </ul>
+                  </div>
+            </div>
+      </div>
+
+      <!-- certifications -->
+      <div id="certifications" class="w-full px-5 sm:px-10 lg:px-[12%] py-10 scroll-mt-20 mb-20">
+            <h4 class="text-center mb-2 text-lg font-ovo">Experience & Learning</h4>
+            <h2 class="text-center text-3xl sm:text-4xl lg:text-5xl font-ovo">
+                  Certifications
+            </h2>
+
+            <p class="text-center max-w-2xl mx-auto mt-5 mb-12 font-ovo">
+                  Hands-on internship experience and courses that helped me grow as a
+                  developer.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
+                  <!-- Card 1:  -->
+                  <div
+                        class="border border-gray-400 rounded-lg overflow-hidden flex flex-col hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover dark:hover:shadow-white">
+                        <img src="./images/internship_certificate_ypsilon.jpeg" alt="Internship certificate"
+                              class="w-full h-52 object-cover object-top border-b border-gray-400 dark:border-white/30" />
+
+                        <div class="p-6 sm:p-8 flex flex-col flex-1">
+                              <p class="text-sm text-gray-600 dark:text-white/70">
+                                    Internship : 18th May 2026 – 30th June 2026
+                              </p>
+                              <h3 class="text-lg mt-1 mb-1 font-semibold text-gray-700 dark:text-white">
+                                    Python with AIML
+                              </h3>
+                              <p class="text-sm font-medium text-gray-700 dark:text-white/90">
+                                    Ypsilon IT Solutions Pvt. Ltd., Indore India
+                              </p>
+
+                              <p class="text-sm text-gray-600 leading-6 mt-3 dark:text-white/80">
+                                    Role : Python Developer.
+                              </p>
+
+                              <h4 class="text-sm font-semibold mt-4 text-gray-700 dark:text-white">
+                                    What I learnt
+                              </h4>
+                              <ul class="list-disc pl-5 text-sm text-gray-600 leading-6 dark:text-white/80">
+                                    <li>Hands-on working on real time project</li>
+                                    <li>Django with Rest API's </li>
+                                    <li>Python full-stack</li>
+                              </ul>
+
+                              <!-- skill tags -->
+                              <div class="flex flex-wrap gap-2 mt-4">
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Python</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Django
+                                          with RestFramework</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">React
+                                          js</span>
+                              </div>
+
+                              <a href="./images/internship_certificate_ypsilon.jpeg" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="group flex items-center gap-2 text-sm mt-5 w-max px-8 py-2.5 rounded-full border border-gray-700 text-gray-700 hover:text-white hover:border-transparent hover:bg-gradient-to-r hover:from-[#b820e6] hover:to-[#da7d20] hover:-translate-y-1 hover:shadow-black duration-500 dark:border-white dark:text-white dark:hover:shadow-white">
+                                    View certificate
+                                    <img src="./images/right-arrow-svgrepo-com.svg" alt=""
+                                          class="w-4 dark:invert group-hover:invert duration-500 group-hover:translate-x-1" />
+                              </a>
+                        </div>
+                  </div>
+
+                  <!-- Card 2:  -->
+                  <div
+                        class="border border-gray-400 rounded-lg overflow-hidden flex flex-col hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover dark:hover:shadow-white">
+                        <img src="./images/Udemy_certificate.jpg" alt="Udemy certificate"
+                              class="w-full h-52 object-cover object-top border-b border-gray-400 dark:border-white/30" />
+
+                        <div class="p-6 sm:p-8 flex flex-col flex-1">
+                              <p class="text-sm text-gray-600 dark:text-white/70">
+                                    Online Course · Udemy · 2025
+                              </p>
+                              <h3 class="text-lg mt-1 mb-1 font-semibold text-gray-700 dark:text-white">
+                                    Learn C++ Programming - Beginner to Advance- Deep Dive in C++
+                              </h3>
+                              <p class="text-sm font-medium text-gray-700 dark:text-white/90">
+                                    Instructor Name : Abdul Bari
+                              </p>
+
+                              <p class="text-sm text-gray-600 leading-6 mt-3 dark:text-white/80">
+                                    Deep Dive in C++. This course help me understand the world of programming and how
+                                    small code structure over time building entire systems.
+                              </p>
+
+                              <h4 class="text-sm font-semibold mt-4 text-gray-700 dark:text-white">
+                                    What I learnt
+                              </h4>
+                              <ul class="list-disc pl-5 text-sm text-gray-600 leading-6 dark:text-white/80">
+                                    <li>Learnt Basic concepts of Programming C++, OOPs,Exception Handling, STL, Features
+                                          of C++ 11
+                                    </li>
+                                    <li>Learn Object-Oriented Programming Design Concept in C++ Perfectly with Examples
+                                    </li>
+                                    <li>Learn How to Develop an Application</li>
+                              </ul>
+
+                              <div class="flex flex-wrap gap-2 mt-4">
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">C++</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Vscode
+                                          & Pycharm</span>
+                              </div>
+
+                              <a href="./images/Udemy_certificate.jpg" target="_blank" rel="noopener noreferrer"
+                                    class="group flex items-center gap-2 text-sm mt-5 w-max px-8 py-2.5 rounded-full border border-gray-700 text-gray-700 hover:text-white hover:border-transparent hover:bg-gradient-to-r hover:from-[#b820e6] hover:to-[#da7d20] hover:-translate-y-1 hover:shadow-black duration-500 dark:border-white dark:text-white dark:hover:shadow-white">
+                                    View certificate
+                                    <img src="./images/right-arrow-svgrepo-com.svg" alt=""
+                                          class="w-4 dark:invert group-hover:invert duration-500 group-hover:translate-x-1" />
+                              </a>
+                        </div>
+                  </div>
+
+                  <!-- Card 3:  -->
+                  <div
+                        class="border border-gray-400 rounded-lg overflow-hidden flex flex-col hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover dark:hover:shadow-white">
+                        <img src="./images/heterize_internship_image.jpg" alt="Heterize certificate"
+                              class="w-full h-52 object-cover object-top border-b border-gray-400 dark:border-white/30" />
+
+                        <div class="p-6 sm:p-8 flex flex-col flex-1">
+                              <p class="text-sm text-gray-600 dark:text-white/70">
+                                    Internship : 14th Dec 2025 - 19th Feb 2026
+                              </p>
+                              <h3 class="text-lg mt-1 mb-1 font-semibold text-gray-700 dark:text-white">
+                                    Amazon Product Listing and Data Entry
+                              </h3>
+                              <p class="text-sm font-medium text-gray-700 dark:text-white/90">
+                                    Heterize Infotech Pvt. Ltd., Indore India
+                              </p>
+
+                              <p class="text-sm text-gray-600 leading-6 mt-3 dark:text-white/80">
+                                    Designation : Data Intern.
+                              </p>
+
+                              <h4 class="text-sm font-semibold mt-4 text-gray-700 dark:text-white">
+                                    What I learnt
+                              </h4>
+                              <ul class="list-disc pl-5 text-sm text-gray-600 leading-6 dark:text-white/80">
+                                    <li>How Amazon and Ecommerce Chain works in Real Time</li>
+                                    <li>Interation with Real Time Client and Helping them to Onboard</li>
+                                    <li>Communication and Technical stack</li>
+                              </ul>
+
+                              <div class="flex flex-wrap gap-2 mt-4">
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Google
+                                          sheets</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Catalog
+                                          Design</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Excel
+                                          | Figma Design</span>
+                              </div>
+
+                              <a href="./images/heterize_internship_image.jpg" target="_blank" rel="noopener noreferrer"
+                                    class="group flex items-center gap-2 text-sm mt-5 w-max px-8 py-2.5 rounded-full border border-gray-700 text-gray-700 hover:text-white hover:border-transparent hover:bg-gradient-to-r hover:from-[#b820e6] hover:to-[#da7d20] hover:-translate-y-1 hover:shadow-black duration-500 dark:border-white dark:text-white dark:hover:shadow-white">
+                                    View certificate
+                                    <img src="./images/right-arrow-svgrepo-com.svg" alt=""
+                                          class="w-4 dark:invert group-hover:invert duration-500 group-hover:translate-x-1" />
+                              </a>
+                        </div>
+                  </div>
+
+                  <!-- Card 4:  -->
+                  <div
+                        class="border border-gray-400 rounded-lg overflow-hidden flex flex-col hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover dark:hover:shadow-white">
+                        <img src="./images/four_classroom_sections.jpg" alt="Heterize certificate"
+                              class="w-full h-52 object-cover object-top border-b border-gray-400 dark:border-white/30" />
+
+                        <div class="p-6 sm:p-8 flex flex-col flex-1">
+                              <p class="text-sm text-gray-600 dark:text-white/70">
+                                    Training : Finished
+                              </p>
+                              <h3 class="text-lg mt-1 mb-1 font-semibold text-gray-700 dark:text-white">
+                                    Software Development and Application Development.
+                              </h3>
+                              <p class="text-sm font-medium text-gray-700 dark:text-white/90">
+                                    Naresh i Technology Pvt. Ltd., Hyderabad, India
+                              </p>
+
+                              <h4 class="text-sm font-semibold mt-4 text-gray-700 dark:text-white">
+                                    What I learnt
+                              </h4>
+                              <ul class="list-disc pl-5 text-sm text-gray-600 leading-6 dark:text-white/80">
+                                    <li>Programming Languages and Industry grade Tools</li>
+                                    <li>Software Development and Deployment</li>
+                                    <li>Real Time Application Building</li>
+                              </ul>
+
+                              <div class="flex flex-wrap gap-2 mt-4">
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">JavaScript
+                                          | React | TypeScript</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Python
+                                          | Django | Rest API's</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">MongoDB
+                                          | MySQL | Oracle</span>
+                              </div>
+
+                              <a href="./images/four_classroom_sections.jpg" target="_blank" rel="noopener noreferrer"
+                                    class="group flex items-center gap-2 text-sm mt-5 w-max px-8 py-2.5 rounded-full border border-gray-700 text-gray-700 hover:text-white hover:border-transparent hover:bg-gradient-to-r hover:from-[#b820e6] hover:to-[#da7d20] hover:-translate-y-1 hover:shadow-black duration-500 dark:border-white dark:text-white dark:hover:shadow-white">
+                                    View certificate
+                                    <img src="./images/right-arrow-svgrepo-com.svg" alt=""
+                                          class="w-4 dark:invert group-hover:invert duration-500 group-hover:translate-x-1" />
+                              </a>
+                        </div>
+                  </div>
+            </div>
+      </div>
+
+      <!-- my work -->
+      <div id="work" class="w-full px-5 sm:px-10 lg:px-[12%] py-10 scroll-mt-20">
+            <h4 class="text-center mb-2 text-lg font-ovo">My portfolio</h4>
+            <h2 class="text-center text-3xl sm:text-4xl lg:text-5xl font-ovo">Projects</h2>
+            <p class="text-center max-w-2xl mx-auto mt-5 mb-12 font-ovo">
+                  A few things I have built. Source code for every project is available on GitHub.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
+
+                  <!-- Project 1 -->
+                  <div
+                        class="border border-gray-400 rounded-lg overflow-hidden flex flex-col hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover dark:hover:shadow-white">
+
+                        <img src="./images/CareSync_image.png" alt="CareSync project screenshot"
+                              class="w-full aspect-video object-cover object-top border-b border-gray-400 dark:border-white/30">
+
+                        <div class="p-6 sm:p-8 flex flex-col flex-1">
+                              <h3 class="text-lg font-semibold text-gray-700 dark:text-white">CareSync</h3>
+                              <p class="text-sm text-gray-600 leading-6 mt-2 dark:text-white/80">
+                                    Doctor appointment booking app where patients can browse doctors and book
+                                    appointments.
+                              </p>
+
+                              <div class="flex flex-wrap gap-2 mt-4">
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">React</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Vite</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Tailwind
+                                          CSS</span>
+                              </div>
+
+                              <div class="flex flex-wrap gap-3 mt-auto pt-6">
+                                    <!-- GitHub button -->
+                                    <a href="https://github.com/Keshav-khade/october" target="_blank"
+                                          rel="noopener noreferrer"
+                                          class="flex items-center gap-2 text-sm px-6 py-2 rounded-full border border-gray-700 text-gray-700 hover:text-white hover:border-transparent hover:bg-gradient-to-r hover:from-[#b820e6] hover:to-[#da7d20] duration-500 dark:border-white dark:text-white">
+                                          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"
+                                                aria-hidden="true">
+                                                <path
+                                                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                                          </svg>
+                                          GitHub
+                                    </a>
+
+                                    <!-- Live demo button (optional, link na ho to poora <a> delete kar do) -->
+                                    <a href="https://october-tau.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                          class="flex items-center gap-2 text-sm px-6 py-2 rounded-full bg-black/80 text-white hover:bg-black duration-500 dark:bg-transparent dark:border dark:border-white dark:hover:bg-darkTheme">
+                                          Live demo
+                                          <img src="./images/arrow-right-white.svg" alt="" class="w-4">
+                                    </a>
+                              </div>
+                        </div>
+                  </div>
+
+                  <!-- Project 2 -->
+                  <div
+                        class="border border-gray-400 rounded-lg overflow-hidden flex flex-col hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover dark:hover:shadow-white">
+
+                        <img src="./images/api-monitoring.png" alt=""
+                              class="w-full aspect-video object-cover object-top border-b border-gray-400 dark:border-white/30">
+
+                        <div class="p-6 sm:p-8 flex flex-col flex-1">
+                              <h3 class="text-lg font-semibold text-gray-700 dark:text-white">Project 2</h3>
+                              <p class="text-sm text-gray-600 leading-6 mt-2 dark:text-white/80">
+                                    coming soon.
+                              </p>
+
+                              <div class="flex flex-wrap gap-2 mt-4">
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Django</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">MySQL</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">JavaScript</span>
+                              </div>
+
+                              <div class="flex flex-wrap gap-3 mt-auto pt-6">
+                                    <a href="https://github.com/Keshav-khade/YOUR-REPO" target="_blank"
+                                          rel="noopener noreferrer"
+                                          class="flex items-center gap-2 text-sm px-6 py-2 rounded-full border border-gray-700 text-gray-700 hover:text-white hover:border-transparent hover:bg-gradient-to-r hover:from-[#b820e6] hover:to-[#da7d20] duration-500 dark:border-white dark:text-white">
+                                          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"
+                                                aria-hidden="true">
+                                                <path
+                                                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                                          </svg>
+                                          GitHub
+                                    </a>
+                              </div>
+                        </div>
+                  </div>
+
+                  <!-- project 3 -->
+                  <!-- <div
+                        class="border border-gray-400 rounded-lg overflow-hidden flex flex-col hover:shadow-black hover:bg-lightHover hover:-translate-y-1 duration-500 dark:border-white dark:hover:bg-darkHover dark:hover:shadow-white">
+
+                        <img src="./images/caresync.png" alt="CareSync project screenshot"
+                              class="w-full aspect-video object-cover object-top border-b border-gray-400 dark:border-white/30">
+
+                        <div class="p-6 sm:p-8 flex flex-col flex-1">
+                              <h3 class="text-lg font-semibold text-gray-700 dark:text-white">CareSync</h3>
+                              <p class="text-sm text-gray-600 leading-6 mt-2 dark:text-white/80">
+                                    Doctor appointment booking app where patients can browse doctors and book
+                                    appointments.
+                              </p>
+
+                              <div class="flex flex-wrap gap-2 mt-4">
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">React</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Vite</span>
+                                    <span
+                                          class="text-xs border border-gray-400 rounded-full px-3 py-0.5 dark:border-white/40">Tailwind
+                                          CSS</span>
+                              </div>
+
+                              <div class="flex flex-wrap gap-3 mt-auto pt-6">
+                                    <!-- GitHub button
+                                    <a href="https://github.com/Keshav-khade/YOUR-REPO" target="_blank"
+                                          rel="noopener noreferrer"
+                                          class="flex items-center gap-2 text-sm px-6 py-2 rounded-full border border-gray-700 text-gray-700 hover:text-white hover:border-transparent hover:bg-gradient-to-r hover:from-[#b820e6] hover:to-[#da7d20] duration-500 dark:border-white dark:text-white">
+                                          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"
+                                                aria-hidden="true">
+                                                <path
+                                                      d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                                          </svg>
+                                          GitHub
+                                    </a>
+
+                                    <!-- Live demo button 
+                                    <a href="https://your-live-demo-link.com" target="_blank" rel="noopener noreferrer"
+                                          class="flex items-center gap-2 text-sm px-6 py-2 rounded-full bg-black/80 text-white hover:bg-black duration-500 dark:bg-transparent dark:border dark:border-white dark:hover:bg-darkTheme">
+                                          Live demo
+                                          <img src="./images/arrow-right-white.svg" alt="" class="w-4">
+                                    </a>
+                              </div>
+                        </div> 
+                  </div>-->
+
+            </div>
+
+            <!-- all github work -->
+            <a href="https://github.com/Keshav-khade" target="_blank" rel="noopener noreferrer"
+                  class="w-max flex items-center justify-center gap-2 text-gray-700 border-[0.5px] border-gray-700 rounded-full py-3 px-10 mx-auto my-16 hover:bg-lightHover duration-500 dark:text-white dark:border-white dark:hover:bg-darkHover">
+                  View all on GitHub
+                  <img src="./images/right-arrow-svgrepo-com.svg" alt="" class="w-5 dark:invert">
+            </a>
+      </div>
+
+      <!-- contact -->
+      <div id="contact"
+            class="w-full px-[12%] py-10 scroll-mt-20 bg-[url('./images/footer-bg-color.png')] bg-no-repeat bg-[length:90%_auto] bg-center mb-20">
+            <h4 class="text-center mb-2 text-lg font-ovo">Connect with me</h4>
+            <h2 class="text-center text-5xl font-ovo">Get in touch</h2>
+            <p class="text-center max-w-2xl mx-auto mt-5 mb-12 font-ovo">
+                  I'd love to hear from you! If you have any questions, comments or
+                  feedback, please use the form below.
+            </p>
+
+            <form action="https://api.web3forms.com/submit" class="max-w-2xl mx-auto" method="POST">
+                  <!-- hidden input key by web3Forms -->
+                  <input type="hidden" name="access_key" value="af19a424-e3a1-411c-a9fd-4c55936dda99" />
+
+                  <!-- we have to change this -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10 mb-8">
+                        <input type="text" placeholder="Enter your name"
+                              class="flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white dark:bg-darkHover/30 dark:border-white/30"
+                              required name="name" />
+                        <input type="email" placeholder="Enter your email"
+                              class="flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white dark:bg-darkHover/30 dark:border-white/30"
+                              required name="email" />
+                  </div>
+                  <textarea id="" rows="6" placeholder="Enter your message"
+                        class="w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md bg-white mb-6 dark:bg-darkHover/30 dark:border-white/30"
+                        required name="message"></textarea>
+
+                  <button
+                        class="py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 dark:bg-transparent dark:border dark:border-white dark:hover:bg-darkHover">
+                        Submit now
+                        <img src="./images/arrow-right-white.svg" alt="" class="w-4" />
+                  </button>
+            </form>
+      </div>
+
+      <!-- footer section -->
+      <div class="mt-20 py-10">
+            <div class="text-center">
+                  <img src="./images/download_logo.png" alt="" class="w-36 mx-auto mb-2 dark:invert" />
+                  <div class="w-max flex items-center gap-2 mx-auto">
+                        <img src="./images/mail-svgrepo-com.svg" alt="" class="w-5 dark:invert" />
+                        KhadeKartik834@gmail.com
+                  </div>
+            </div>
+            <!-- copy right and contact section -->
+            <div
+                  class="text-center sm:flex items-center justify-between border-t border-gray-400 mx-[10%] mt-12 py-6 dark:border-white/30">
+                  <p>© 2026 Kartik Khade. All rights reserved.</p>
+                  <ul class="flex items-center gap-10 justify-center mt-4 sm:mt-0">
+                        <li><a href="https://instagram.com/keshav_khade">Instagram</a></li>
+                        <li><a href="https://github.com/Keshav-khade">GitHub</a></li>
+                        <li>
+                              <a href="https://www.linkedin.com/in/kartik-khade/">LinkedIn</a>
+                        </li>
+                        <li><a href="https://leetcode.com/u/keshav_khade/">LeetCode</a></li>
+                  </ul>
+            </div>
+      </div>
+</body>
+
+</html>
